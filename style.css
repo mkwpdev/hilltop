@@ -24,6 +24,7 @@
   --body: 1.0625rem;
   --small: .9375rem;
   --label: .75rem;
+  --location-activity-size: 1.125rem;
   --display: min(8.25vw, 9rem);
   --heading: clamp(2.5rem, 4vw, 4.5rem);
   --regular: 450;
@@ -704,7 +705,13 @@ button {
   flex-direction: column;
   gap: var(--s4);
 }
-.amenity h3 { margin: 0; color: var(--forest); }
+.amenity__header .caption {
+  color: var(--forest);
+  font-size: var(--location-activity-size);
+  font-weight: var(--strong);
+  letter-spacing: inherit;
+  text-transform: none;
+}
 .amenity img {
   inline-size: 100%;
   aspect-ratio: var(--amenity-photo-ratio);
@@ -819,7 +826,6 @@ button {
   --location-photo-position: 45% center;
   --location-photo-radius: var(--radius-card);
   --location-note-size: var(--small);
-  --location-activity-size: 1.125rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: start;
