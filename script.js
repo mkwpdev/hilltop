@@ -46,7 +46,7 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
       splits.push(split);
     });
 
-    document.querySelectorAll('.hero__intro p, .intro__description, .experience__text, .location__intro').forEach((text) => {
+    document.querySelectorAll('.hero__intro p, .intro__description, .experience__text, .location__intro, .stay-booking__description').forEach((text) => {
       gsap.from(text, {
         y: 32,
         opacity: 0,
@@ -93,7 +93,9 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
           scrollTrigger: {
             trigger: gallerySection,
             start: 'top bottom',
-            end: () => window.matchMedia('(min-width: 1025px)').matches ? 'top 200px' : 'bottom 30%',
+            end: () => window.matchMedia('(max-width: 768px)').matches
+              ? 'top 50%'
+              : window.matchMedia('(min-width: 1025px)').matches ? 'top 200px' : 'bottom 30%',
             scrub: true,
             invalidateOnRefresh: true
           }
@@ -330,6 +332,10 @@ if (reviews && typeof Swiper === 'function') {
       prevEl: controls.querySelector('[data-reviews-prev]'),
       nextEl: controls.querySelector('[data-reviews-next]'),
       addIcons: false,
+    },
+    pagination: {
+      el: controls.querySelector('.reviews__pagination'),
+      clickable: true,
     },
     a11y: {
       prevSlideMessage: 'Previous review',

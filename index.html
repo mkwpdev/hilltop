@@ -16,6 +16,7 @@
 <body>
   <div class="cover" id="home">
     <picture class="cover__media">
+      <source media="(max-width: 768px)" srcset="images/zoom.avif" type="image/avif">
       <img src="images/view.avif" width="1920" height="1440" fetchpriority="high"
            alt="The dark timber-trimmed dome and its outdoor hot tub overlooking the hills">
     </picture>
@@ -288,14 +289,6 @@
               </a>
             </div>
           </div>
-          <div class="reviews__controls" hidden>
-            <button type="button" class="carousel-arrow reviews__prev" data-reviews-prev aria-label="Previous review">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-            </button>
-            <button type="button" class="carousel-arrow" data-reviews-next aria-label="Next review">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </button>
-          </div>
         </div>
       </div>
       <div class="reviews__carousel container">
@@ -341,6 +334,15 @@
               </div>
             </article>
           </div>
+        </div>
+        <div class="reviews__controls" hidden>
+          <button type="button" class="carousel-arrow reviews__prev" data-reviews-prev aria-label="Previous review">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <div class="reviews__pagination" aria-label="Choose a slide"></div>
+          <button type="button" class="carousel-arrow" data-reviews-next aria-label="Next review">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -402,6 +404,7 @@
     <section class="stay-booking" id="book" aria-labelledby="book-title">
       <div class="stay-booking__inner container">
         <h2 id="book-title">Book your stay</h2>
+        <p class="stay-booking__description">Choose Booking.com or Airbnb below to check availability and book your stay.</p>
         <div class="stay-booking__links">
           <a class="button button--light" href="https://www.booking.com/hotel/gb/hilltop-hideaway-completely-secluded-dome.html" target="_blank" rel="noopener noreferrer">
             Booking.com <span class="platform platform--booking" aria-hidden="true"></span>

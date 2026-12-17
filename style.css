@@ -641,6 +641,7 @@ button {
 @media (max-width: 768px) {
   .gallery {
     --gallery-height: 70svh;
+    --gallery-edge: var(--gutter);
     --gallery-thumb: clamp(4rem, 19vw, 8rem);
     --gallery-mobile-panel-height: 75px;
     --gallery-mobile-preview-height: 59px;
@@ -954,13 +955,16 @@ button {
 }
 .reviews__heading {
   display: grid;
-  justify-items: start;
+  inline-size: 100%;
+  justify-items: center;
+  text-align: center;
   gap: var(--s4);
 }
 .reviews__rating {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  inline-size: 100%;
   gap: var(--s4);
 }
 .reviews h2 {
@@ -974,6 +978,7 @@ button {
 .reviews__platform {
   --platform-surface: var(--reviews-surface);
   display: inline-flex;
+  inline-size: 100%;
   align-items: center;
   gap: var(--s3);
   min-block-size: var(--control);
@@ -1009,8 +1014,15 @@ button {
   gap: var(--s6);
   margin-block-start: var(--reviews-gap);
 }
-.reviews__controls { display: flex; justify-content: end; gap: var(--s2); }
+.reviews__controls { display: flex; justify-content: center; align-items: center; gap: var(--s4); }
+.reviews__pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.reviews__pagination .swiper-pagination-bullet {
+  --swiper-pagination-bullet-size: var(--s2);
+  --swiper-pagination-color: var(--white);
+  --swiper-pagination-bullet-inactive-color: var(--white);
+}
 .reviews__controls .carousel-arrow {
+  flex-shrink: 0;
   background: var(--reviews-surface);
   color: var(--reviews-surface-text);
 }
@@ -1155,6 +1167,10 @@ button {
   letter-spacing: var(--display-tracking);
   line-height: var(--display-leading);
 }
+.stay-booking__description {
+  --stay-booking-description-width: 25rem;
+  max-inline-size: var(--stay-booking-description-width);
+}
 .stay-booking__links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1220,6 +1236,7 @@ button {
     --footer-photo-shade: linear-gradient(to bottom, var(--clear) 32%, rgb(15 24 12 / 73%) 60%, rgb(15 24 12 / 82%));
   }
   .site-footer__inner { display: grid; }
+  .site-footer__inner .brand { grid-column: 1; grid-row: auto; text-align: start; }
   .site-footer a { justify-self: start; }
 }
 
