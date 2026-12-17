@@ -576,7 +576,7 @@ button {
   --gallery-photo-position: center 38%;
   block-size: 100%;
   object-position: var(--gallery-photo-position);
-  border-radius: var(--radius-gallery);
+  /* border-radius: var(--radius-gallery); */
 }
 .gallery__photo--interior { --gallery-photo-position: center 54%; }
 .gallery__caption {
@@ -640,9 +640,9 @@ button {
 
 @media (max-width: 768px) {
   .gallery {
-    --gallery-height: 70svh;
+    --gallery-height: 60svh;
     --gallery-edge: var(--gutter);
-    --gallery-thumb: clamp(4rem, 19vw, 8rem);
+    --gallery-thumb: clamp(6rem, 14vw, 8rem);
     --gallery-mobile-panel-height: 75px;
     --gallery-mobile-preview-height: 59px;
   }
@@ -703,7 +703,6 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--s4);
-  font-size: var(--small);
 }
 .amenity h3 { margin: 0; color: var(--forest); }
 .amenity img {
