@@ -955,16 +955,13 @@ button {
 }
 .reviews__heading {
   display: grid;
-  inline-size: 100%;
-  justify-items: center;
-  text-align: center;
+  justify-items: start;
   gap: var(--s4);
 }
 .reviews__rating {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  inline-size: 100%;
   gap: var(--s4);
 }
 .reviews h2 {
@@ -978,7 +975,6 @@ button {
 .reviews__platform {
   --platform-surface: var(--reviews-surface);
   display: inline-flex;
-  inline-size: 100%;
   align-items: center;
   gap: var(--s3);
   min-block-size: var(--control);
@@ -1015,7 +1011,17 @@ button {
   margin-block-start: var(--reviews-gap);
 }
 .reviews__controls { display: flex; justify-content: center; align-items: center; gap: var(--s4); }
+@media (min-width: 769px) {
+  .reviews__controls { justify-content: end; gap: var(--s2); }
+}
+@media (max-width: 768px) {
+  .reviews__heading { inline-size: 100%; justify-items: center; text-align: center; }
+  .reviews__rating, .reviews__platform { inline-size: 100%; }
+}
 .reviews__pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+@media (min-width: 769px) {
+  .reviews__pagination { display: none; }
+}
 .reviews__pagination .swiper-pagination-bullet {
   --swiper-pagination-bullet-size: var(--s2);
   --swiper-pagination-color: var(--white);

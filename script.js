@@ -311,6 +311,13 @@ const reviews = document.querySelector('.reviews');
 
 if (reviews && typeof Swiper === 'function') {
   const controls = reviews.querySelector('.reviews__controls');
+  const mobileReviews = window.matchMedia('(max-width: 768px)');
+  const placeReviewsControls = () => {
+    const destination = reviews.querySelector(mobileReviews.matches ? '.reviews__carousel' : '.reviews__summary');
+    destination.append(controls);
+  };
+  placeReviewsControls();
+  mobileReviews.addEventListener('change', placeReviewsControls);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const swiper = new Swiper(reviews.querySelector('.reviews__slider'), {
     loop: true,
